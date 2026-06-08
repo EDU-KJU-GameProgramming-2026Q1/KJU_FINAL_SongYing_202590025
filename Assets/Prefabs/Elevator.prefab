@@ -329,7 +329,7 @@ MonoBehaviour:
   OnClickEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6447618714531828701}
+      - m_Target: {fileID: 6825373208233858874}
         m_TargetAssemblyTypeName: Actor_Print, Assembly-CSharp
         m_MethodName: Act_PrintMessage
         m_Mode: 5
@@ -341,7 +341,7 @@ MonoBehaviour:
           m_StringArgument: Up Up
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3176939733326067926}
+      - m_Target: {fileID: 3686693002167506803}
         m_TargetAssemblyTypeName: Actor_Animation, Assembly-CSharp
         m_MethodName: Act_PlayFW
         m_Mode: 1
@@ -709,8 +709,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4118921760516571892}
-  - component: {fileID: 6447618714531828701}
-  - component: {fileID: 3176939733326067926}
+  - component: {fileID: 6825373208233858874}
+  - component: {fileID: 3686693002167506803}
   m_Layer: 0
   m_Name: Interactables
   m_TagString: Untagged
@@ -735,7 +735,7 @@ Transform:
   - {fileID: 2081603277965668194}
   m_Father: {fileID: 5444850420538997870}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6447618714531828701
+--- !u!114 &6825373208233858874
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -744,11 +744,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5208404036213466597}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c75b6a5e470c5504fa9f99663e54ac7e, type: 3}
+  m_Script: {fileID: 11500000, guid: 2444770195ceeb74c97a5be3c72d3a82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Message: 
---- !u!114 &3176939733326067926
+--- !u!114 &3686693002167506803
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -757,7 +757,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5208404036213466597}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf14953721446a940bba0fd56df11481, type: 3}
+  m_Script: {fileID: 11500000, guid: f883ecd50d03c8346ae831ed42d828f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 2311816548348736009}
@@ -1461,7 +1461,7 @@ MonoBehaviour:
   OnClickEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6447618714531828701}
+      - m_Target: {fileID: 6825373208233858874}
         m_TargetAssemblyTypeName: Actor_Print, Assembly-CSharp
         m_MethodName: Act_PrintMessage
         m_Mode: 5
@@ -1473,7 +1473,7 @@ MonoBehaviour:
           m_StringArgument: Down Down
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3176939733326067926}
+      - m_Target: {fileID: 3686693002167506803}
         m_TargetAssemblyTypeName: Actor_Animation, Assembly-CSharp
         m_MethodName: Act_PlayREV
         m_Mode: 1
