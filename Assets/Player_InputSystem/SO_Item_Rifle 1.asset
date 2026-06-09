@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SO_Item_Rifle 1
   m_EditorClassIdentifier: 
   Name: "\uB77C\uC774\uD50C"
-  FireRate: 1.5
+  FireRate: 0.08
   Type: 0
   Icon: {fileID: 0}
   Prefab: {fileID: 0}

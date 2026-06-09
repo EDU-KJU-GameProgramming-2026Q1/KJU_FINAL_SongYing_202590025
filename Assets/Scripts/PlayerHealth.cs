@@ -41,6 +41,27 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void Heal(float healAmount)
+    {
+        if (isDead) return;
+
+        currentHealth += healAmount;
+
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.currentHealth = currentHealth;
+            ScoreManager.Instance.AddPlayerHealth(0);
+        }
+
+        Debug.Log("[Player] 회복! 현재 체력: " + currentHealth);
+    }
+
+
     // 체력이 0 이하가 되었을 때 실행되는 함수
     private void Die()
     {

@@ -70,7 +70,26 @@ public class ItemBehavior : MonoBehaviour
             // 만약 PlayerManager.Instance.CurrentObject 프로퍼티가 가속기를 타지 않는다면 아래처럼 직접 대입도 안전합니다.
             PlayerManager.Instance.CurrentObject = null;
         }
+        // HealthPack 
+        if (itemName == "HealthPack")
+        {
+            PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
 
+            if (playerHealth != null)
+            {
+                playerHealth.Heal(10f);
+
+                if (ScoreManager.Instance != null)
+                {
+                    ScoreManager.Instance.AddPlayerHealth(10f);
+                }
+
+                Debug.Log("HealthPack Used: +10 HP");
+            }
+
+            Destroy(item.gameObject);
+            return;
+        }
         Debug.Log($"<color=cyan>[ItemBehavior]</color> AddItem: {itemName} 추가됨. 현재 개수: {inventory.Count}");
         Debug.Log($"<color=cyan>[ItemBehavior]</color> AddItem --> EquipFromInventory");
         //if (inventory.Count == 1) EquipFromInventory(0);
@@ -307,6 +326,7 @@ public class ItemBehavior : MonoBehaviour
 
     void RemoveFromInventory(int itemIndex)
     {
+
         Debug.Log($"<color=cyan>[ItemBehavior]</color> Removing {itemIndex} from Inventory.");
     }
 }
