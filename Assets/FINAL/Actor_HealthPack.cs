@@ -6,14 +6,12 @@ public class Actor_HealthPack : InterfaceBase_IItem
 
     public override void OnAdd()
     {
-        base.OnAdd();
-
         PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
 
         if (playerHealth != null)
         {
             playerHealth.Heal(healAmount);
-            Debug.Log("HealthPack Used OnAdd: +" + healAmount);
+            Debug.Log("HealthPack Used: +" + healAmount);
         }
 
         Destroy(gameObject);

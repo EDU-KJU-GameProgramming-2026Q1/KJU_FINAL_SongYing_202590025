@@ -42,6 +42,7 @@ public class Actor_Enemy : MonoBehaviour
         {
             isNear = true;
             currentState = EnemyState.Attack;
+            Debug.Log("Near");
         }
         else
         {

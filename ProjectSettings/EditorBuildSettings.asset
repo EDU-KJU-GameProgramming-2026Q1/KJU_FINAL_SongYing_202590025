@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/FINAL/FINAL_Scene3.unity
     guid: 4b074bfba627abf4ea184e81fdcd74b1
+  - enabled: 1
+    path: Assets/FINAL/FINAL_SceneDie.unity
+    guid: b814fc6f4a1934f4a9a87984a8239810
   m_configObjects: {}
