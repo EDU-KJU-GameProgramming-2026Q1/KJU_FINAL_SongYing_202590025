@@ -23,6 +23,12 @@ public class ScoreManager : MonoBehaviour
     public GameObject GameClearUI;
     public GameObject PlayerHealthBar;
 
+    [Header("Pause UI")]
+    public GameObject PauseUI;
+    public string menuSceneName = "FINAL_Scene1";
+
+    private bool isPaused = false;
+
     int NumOfEnemies;
     public bool isShowGameOverUI = false;
 
@@ -54,7 +60,27 @@ public class ScoreManager : MonoBehaviour
 
         UpdateCurrentItem("Empty");
 
-        ShowCursor(isShowGameOverUI);
+        if (GameOverUI != null)
+            GameOverUI.SetActive(false);
+
+        if (GameClearUI != null)
+            GameClearUI.SetActive(false);
+
+        if (PauseUI != null)
+            PauseUI.SetActive(false);
+
+        ShowCursor(false);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isPaused)
+                ResumeGame();
+            else
+                PauseGame();
+        }
     }
 
     void OnEnable()
@@ -64,6 +90,9 @@ public class ScoreManager : MonoBehaviour
 
         if (GameClearUI != null)
             GameClearUI.SetActive(false);
+
+        if (PauseUI != null)
+            PauseUI.SetActive(false);
     }
 
     public void AddScore(int amount)
@@ -95,18 +124,16 @@ public class ScoreManager : MonoBehaviour
         Debug.Log($"[ScoreManager] Enemy Destroyed: {currentDestroy}");
 
         if (EnemyDestroyedText != null)
-            EnemyDestroyedText.text = "Enemy Destroyed: " + currentDestroy.ToString("D2") + "/" + NumOfEnemies;
+            EnemyDestroyedText.text =
+                "Enemy Destroyed: "
+                + currentDestroy.ToString("D2")
+                + "/" + NumOfEnemies;
 
         if (currentDestroy >= NumOfEnemies)
         {
-            if (GameOverUI != null)
-                GameOverUI.SetActive(false);
+            ShowGameClearMenu(true);
 
-            if (GameClearUI != null)
-                GameClearUI.SetActive(false);
-
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("FINAL_Scene3");
+            Invoke(nameof(LoadFinalScene), 3f);
         }
     }
 
@@ -116,6 +143,36 @@ public class ScoreManager : MonoBehaviour
         {
             CurrentItemText.text = "Current Item : " + itemName;
         }
+    }
+
+    public void PauseGame()
+    {
+        isPaused = true;
+
+        if (PauseUI != null)
+            PauseUI.SetActive(true);
+
+        Time.timeScale = 0f;
+
+        ShowCursor(true);
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+
+        if (PauseUI != null)
+            PauseUI.SetActive(false);
+
+        Time.timeScale = 1f;
+
+        ShowCursor(false);
+    }
+
+    public void GoToMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(menuSceneName);
     }
 
     public void ShowGameOverMenu(bool isShow)
@@ -197,5 +254,14 @@ public class ScoreManager : MonoBehaviour
         Transform fillArea = PlayerHealthBar.transform.Find("Fill Area");
         if (fillArea != null)
             fillArea.gameObject.SetActive(currentHealth > 0);
+    }
+    void LoadFinalScene()
+    {
+        Time.timeScale = 1f;
+
+        if (GameClearUI != null)
+            GameClearUI.SetActive(false);
+
+        SceneManager.LoadScene("FINAL_Scene3");
     }
 }
