@@ -49,6 +49,11 @@ public class ScoreManager : MonoBehaviour
 
     void Start()
     {
+        currentHealth = 100f;
+        currentDestroy = 0;
+        isPaused = false;
+        Time.timeScale = 1f;
+
         if (ScoreText != null)
             ScoreText.text = "SCORE: " + currentScore.ToString("D4");
 
@@ -227,8 +232,16 @@ public class ScoreManager : MonoBehaviour
     public void PlayAgain(string sceneName)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+
+        currentScore = 0;
+        currentHealth = 100f;
+        currentDestroy = 0;
+
+        PlayerHealth.ResetDeathCount();
+
         ShowGameOverMenu(false);
+
+        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
     }
 
     void ShowCursor(bool isShow)
@@ -263,5 +276,10 @@ public class ScoreManager : MonoBehaviour
             GameClearUI.SetActive(false);
 
         SceneManager.LoadScene("FINAL_Scene3");
+    }
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

@@ -17,6 +17,8 @@ public class PlayerHealth : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+        isDead = false;
+        Time.timeScale = 1f;
     }
 
     void Start()
