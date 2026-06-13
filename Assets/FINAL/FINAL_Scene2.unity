@@ -5563,6 +5563,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2188213962644413764, guid: 2b7172bd8593d49b3b356afb645ba7ea, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: FINAL_Scene2
+      objectReference: {fileID: 0}
     - target: {fileID: 2444255201257809830, guid: 2b7172bd8593d49b3b356afb645ba7ea, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
